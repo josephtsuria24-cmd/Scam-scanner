@@ -1,3 +1,11 @@
+<!--
+==== GIT CODE - COPY THESE 3 LINES TO PUSH TO GITHUB ====
+git add .
+git commit -m "Scam Shield - Final Version"
+git push
+
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,17 +41,13 @@ summary{cursor:pointer;font-weight:bold}
 
 <div class="card">
 <h1>🛡️ Scholarship Scam Shield</h1>
-<p class="sub">Check Scholarship • Grant • Email • Link</p>
-
+<p class="sub">Check Scholarship • Grant • Email • Link • WhatsApp</p>
 <label><b>1. Paste Message / Grant Offer:</b></label>
 <textarea id="msg" rows="4" placeholder="Example: You won UN Grant $5000. Pay $20 to claim..."></textarea>
-
 <label><b>2. Sender Email:</b></label>
 <input id="email" placeholder="e.g. helb-support@gmail.com">
-
 <label><b>3. Link / Website:</b></label>
 <input id="link" placeholder="https://...">
-
 <label><b>4. Type:</b></label>
 <select id="type">
 <option value="scholarship">Scholarship</option>
@@ -51,9 +55,7 @@ summary{cursor:pointer;font-weight:bold}
 <option value="job">Job / Internship</option>
 <option value="loan">HELB / HEF / Loan</option>
 </select>
-
 <button onclick="check()">CHECK NOW →</button>
-
 <div id="result">
 <div class="score" id="scoreText"></div>
 <div id="verdict" style="text-align:center;font-weight:bold"></div>
@@ -62,183 +64,4 @@ summary{cursor:pointer;font-weight:bold}
 <div class="tip" id="tip"></div>
 <button class="red" onclick="quickReport()">🚨 Report this as scam</button>
 </div>
-
-<details><summary>🔴 View Scam Database</summary><div id="dbView"></div></details>
-
-<div class="tip">
-<b>✅ Real Websites:</b><br>
-hef.co.ke • helb.co.ke • uonbi.ac.ke • ajira.go.ke • mastercardfdn.org • worldbank.org • un.org<br>
-<b>Rule:</b> Real scholarships NEVER ask you to pay to apply.
-</div>
-</div>
-
-<div class="card">
-<h1>🚨 Report a Scam</h1>
-<p class="sub">Help other students. Anonymous.</p>
-<select id="rType">
-<option>Fake Scholarship</option>
-<option>Fake Grant</option>
-<option>Fake Email</option>
-<option>Fake Link / Website</option>
-<option>Fake WhatsApp Number</option>
-</select>
-<input id="rDetail" placeholder="Scam number / email / link - e.g. 0712... or helb-support@gmail.com">
-<textarea id="rMsg" rows="3" placeholder="What did they say? e.g. Asked for KES 2000 fee..."></textarea>
-<button class="red" onclick="submitReport()">SUBMIT REPORT →</button>
-<p id="reportMsg" style="font-size:13px;color:green;text-align:center"></p>
-<h3 style="font-size:16px">📋 Recently Reported (<span id="count">0</span>)</h3>
-<div id="reportList"></div>
-</div>
-
-<div class="footer">Built by UoN Student • For Kenyan Students</div>
-
-<script>
-// ===== SCAM DATABASE - ADD NEW ONES HERE =====
-const SCAM_EMAILS = [
-"helb-support@gmail.com",
-"hef-support@gmail.com",
-"hef-kenya@gmail.com",
-"helb-kenya@yahoo.com",
-"scholarship2026@gmail.com",
-"scholarshipkenya@gmail.com",
-"un-grant-kenya@gmail.com",
-"unitednationsgrant@gmail.com",
-"worldbankgrant@gmail.com",
-"mastercard-scholarship@gmail.com",
-"equity-wings@gmail.com",
-"safaricom-foundation@gmail.com",
-"kcb-foundation@gmail.com",
-"ajira-support@gmail.com",
-"county-scholarship@gmail.com"
-];
-
-const SCAM_LINKS = [
-"hef-kenya.com",
-"hef-kenya.org",
-"helb-apply.net",
-"helb-apply.com",
-"hef-apply.com",
-"hef-apply.net",
-"un-grant-kenya.com",
-"un-grant.com",
-"worldbank-grant.com",
-"scholarship-kenya.com",
-"bit.ly/hef",
-"bit.ly/helb",
-"bit.ly/scholarship",
-"tinyurl.com/hef",
-"t.me/hef",
-"t.me/scholarship"
-];
-
-const SCAM_GRANTS = [
-"un grant $5000",
-"united nations grant",
-"world bank grant $",
-"usaid grant $",
-"free grant for students",
-"covid grant",
-"youth empowerment grant",
-"women empowerment grant",
-"mpesa grant",
-"ksh 50000 grant",
-"ksh 100000 grant",
-"grant for all kenyans"
-];
-
-const SAFE_DOMAINS = ["hef.co.ke","helb.co.ke","uonbi.ac.ke","ajira.go.ke","mastercardfdn.org","equitygroupfoundation.com","safaricom.co.ke","kcbgroup.com","worldbank.org","un.org","usaid.gov"];
-
-function check(){
-let text=document.getElementById('msg').value.toLowerCase();
-let email=document.getElementById('email').value.toLowerCase();
-let link=document.getElementById('link').value.toLowerCase();
-let type=document.getElementById('type').value;
-let full=text+" "+email+" "+link;
-let score=0; let reasons=[];
-
-SCAM_EMAILS.forEach(e=>{ if(full.includes(e)){ score+=90; reasons.push("🚨 DATABASE: Scam Email - "+e+" (+90)"); }});
-SCAM_LINKS.forEach(l=>{ if(full.includes(l)){ score+=80; reasons.push("🚨 DATABASE: Scam Link - "+l+" (+80)"); }});
-SCAM_GRANTS.forEach(g=>{ if(full.includes(g)){ score+=70; reasons.push("🚨 DATABASE: Fake Grant - "+g+" (+70)"); }});
-
-let reports=JSON.parse(localStorage.getItem('scamReports')||'[]');
-reports.forEach(r=>{ if(r.detail && full.includes(r.detail.toLowerCase().trim())){ score+=50; reasons.push("🚨 Reported by another student: "+r.detail+" (+50)"); }});
-
-const flags=[
-["registration fee",30,"Registration fee"],
-["processing fee",30,"Processing fee"],
-["pay to claim",35,"Pay to claim grant"],
-["pay to apply",30,"Pay to apply"],
-["claim fee",30,"Claim fee"],
-["application fee",25,"Application fee"],
-["mpesa",20,"Asks for M-Pesa"],
-["send your otp",40,"Asks for OTP"],
-["send your password",40,"Asks for password"],
-["send your id",15,"Asks for ID on WhatsApp"],
-["you won",25,"Says you won without applying"],
-["you have been selected",25,"Selected without applying"],
-["guaranteed",25,"Guaranteed scholarship/grant"],
-["urgent",15,"Fake urgency"],
-["only 2 slots",15,"Fake scarcity"],
-["free money",20,"Promises free money"],
-["congratulations you won",25,"Fake winning message"]
-];
-flags.forEach(([w,pts,msg])=>{ if(full.includes(w)){ score+=pts; reasons.push("⚠️ "+msg+" (+"+pts+")"); }});
-
-if(type==="grant" && (full.includes("pay")||full.includes("fee")||full.includes("mpesa"))){ score+=20; reasons.push("⚠️ Grant asking for payment = 99% scam (+20)"); }
-
-if(email){
-if(email.includes("gmail.com")||email.includes("yahoo.com")){ score+=10; reasons.push("⚠️ Uses free Gmail/Yahoo (+10)"); }
-if((email.includes("helb")||email.includes("hef")) && !email.includes("helb.co.ke") && !email.includes("hef.co.ke")){ score+=25; reasons.push("🚨 Fake HELB/HEF email - real is @helb.co.ke / @hef.co.ke (+25)"); }
-SAFE_DOMAINS.forEach(d=>{ if(email.includes("@"+d)){ score-=15; reasons.push("✅ Official email: @"+d+" (-15)"); }});
-}
-
-if(link){
-if(link.includes("bit.ly")||link.includes("tinyurl")||link.includes("t.me")){ score+=20; reasons.push("⚠️ Hidden / shortened link (+20)"); }
-SAFE_DOMAINS.forEach(d=>{ if(link.includes(d)){ score-=10; reasons.push("✅ Official domain: "+d+" (-10)"); }});
-}
-
-if(score<0) score=0; if(score>100) score=100;
-if(reasons.length===0) reasons.push("✅ No major red flags. Still verify on official website.");
-
-let res=document.getElementById('result'); res.style.display='block';
-document.getElementById('scoreText').innerText=score+"/100";
-document.getElementById('fill').style.width=score+"%";
-let verdict=document.getElementById('verdict'); let tip=document.getElementById('tip');
-if(score>=70){ res.className='danger'; verdict.innerText="🔴 LIKELY SCAM - DO NOT PAY"; document.getElementById('fill').style.background='#ef4444'; tip.innerHTML="<b>Do this:</b> Do NOT pay / send OTP / ID. Screenshot + Block + Report below."; }
-else if(score>=31){ res.className='warn'; verdict.innerText="🟡 BE CAREFUL - VERIFY FIRST"; document.getElementById('fill').style.background='#eab308'; tip.innerHTML="<b>Do this:</b> Google name + 'scam'. Call official office."; }
-else{ res.className='safe'; verdict.innerText="🟢 LIKELY SAFE"; document.getElementById('fill').style.background='#22c55e'; tip.innerHTML="<b>Do this:</b> Apply only via official .go.ke / .ac.ke site."; }
-document.getElementById('reasons').innerHTML=reasons.map(r=>"<li>"+r+"</li>").join("");
-res.scrollIntoView({behavior:'smooth'});
-}
-
-document.getElementById('dbView').innerHTML=`
-<div style="background:#fff7ed;padding:10px;border-radius:10px;margin-top:8px"><b>📧 Scam Emails (${SCAM_EMAILS.length}):</b><br>${SCAM_EMAILS.map(s=>`<span class="badge" style="background:#fee2e2">${s}</span>`).join("")}</div>
-<div style="background:#fff7ed;padding:10px;border-radius:10px;margin-top:8px"><b>🔗 Scam Links (${SCAM_LINKS.length}):</b><br>${SCAM_LINKS.map(s=>`<span class="badge" style="background:#fef9c3">${s}</span>`).join("")}</div>
-<div style="background:#fff7ed;padding:10px;border-radius:10px;margin-top:8px"><b>💰 Fake Grants (${SCAM_GRANTS.length}):</b><br>${SCAM_GRANTS.map(s=>`<span class="badge" style="background:#dcfce7">${s}</span>`).join("")}</div>
-`;
-
-function loadReports(){
-let reports=JSON.parse(localStorage.getItem('scamReports')||'[]');
-document.getElementById('count').innerText=reports.length;
-let list=document.getElementById('reportList');
-list.innerHTML=reports.length===0?"<p style='font-size:13px;color:#64748b'>No reports yet. Be the first.</p>":reports.slice().reverse().map(r=>`<div class="report-item"><b>${r.type}</b> • ${r.date}<br><b>Detail:</b> ${r.detail}<br>${r.msg?`<b>Msg:</b> ${r.msg}`:''}</div>`).join("");
-}
-function submitReport(){
-let type=document.getElementById('rType').value; let detail=document.getElementById('rDetail').value.trim(); let msg=document.getElementById('rMsg').value.trim();
-if(!detail){ alert("Paste scam number / email / link first"); return; }
-let reports=JSON.parse(localStorage.getItem('scamReports')||'[]');
-reports.push({type,detail,msg,date:new Date().toLocaleDateString()});
-localStorage.setItem('scamReports',JSON.stringify(reports));
-document.getElementById('reportMsg').innerText="✅ Thank you! Your report will now warn others.";
-document.getElementById('rDetail').value=""; document.getElementById('rMsg').value=""; loadReports();
-}
-function quickReport(){
-document.getElementById('rDetail').value=document.getElementById('email').value||document.getElementById('link').value||document.getElementById('msg').value.substring(0,60);
-document.getElementById('rMsg').value=document.getElementById('msg').value;
-document.getElementById('reportMsg').innerText="Copied below - press SUBMIT REPORT";
-window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
-}
-loadReports();
-</script>
-</body>
-  </html>
+<details><summary>🔴 View Scam
